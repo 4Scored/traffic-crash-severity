@@ -1,4 +1,4 @@
-# Traffic Accident Severity Project (CS7641 Group 15)
+# Traffic Accident Severity (CS7641 Group 15)
 ## Gauri Dadu, Kevin Lin, John Wong, Akul Ghulyani, Rajit Goel 
 
 ## Introduction/Background
@@ -11,13 +11,13 @@ Models are trained on imbalanced data due to a relative lack of severe accidents
 Ethically, we are motivated to reduce the risk of driver/passenger/pedestrian injury or fatality. Bringing attention to severity level and hotspot areas can help infrastructure planners make better decisions regarding road features. There is also an economic factor. Article [[6]](#ref6) reports around $18.8 billion in annual cumulative damage due to medical costs and property damage. 
 
 ## Methods 
-### Data preprocessing methods:	 
-1. Null value filling with median – median is robust to the skew and outliers common in weather data. 
-2. Irrelevant column removal – there are about 46 columns in the dataset, and features like Civil_Twilight, Description, etc. are not relevant to detecting severity. Hence, we decrease number of features to focus model. 
-3. Data type correction of features - Correct types make the datetime features usable and keep encoders and models from misreading the columns. 
-4. Normalization of features - Ensures that features with larger magnitudes will not dominate features with lower magnitudes. 
+### Data Preprocessing Methods:	 
+1. Null value filling with median: median is robust to the skew and outliers common in weather data. 
+2. Irrelevant column removal: there are about 46 columns in the dataset, and features like Civil_Twilight, Description, etc. are not relevant to detecting severity. Hence, we decrease number of features to focus model. 
+3. Data type correction of features: Correct types make the datetime features usable and keep encoders and models from misreading the columns. 
+4. Normalization of features: Ensures that features with larger magnitudes will not dominate features with lower magnitudes. 
 
-### Supervised learning methods: 
+### Supervised Learning Methods: 
 1. HistGradientBoostingClassifier 
   * Using histograms, the HistGradientBoostingClassifier can handle large datasets more efficiently than traditional gradient boosting methods which is beneficial when dealing with tens of thousands of samples. 
   * Has built-in support for missing values, which allows it to handle datasets with incomplete data without requiring imputation. 
@@ -27,18 +27,19 @@ Ethically, we are motivated to reduce the risk of driver/passenger/pedestrian in
   * Combines predictions from many decision trees, reducing the risk of overfitting compared to a single decision tree. 
   * Robust to noisy data and works well with categorical data. 
 
-### Unsupervised Learning methods: 
+### Unsupervised Learning Methods: 
 1. HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) 
   * Has relatively simple parameterization as number of clusters does not need to be specified beforehand unlike other clustering algorithms like K-Means. 
   * Allows for arbitrary shapes of clusters which are effective when working with hotspots that follow non spherical patterns, like car accidents on a certain road. 
 
 ## Results/Discussion
 ### Supervised Quantitative Metrics (For predicting severity level)
-* Macro F1-score: weighs every severity level equally, so models can’t score well by predicting only the common Severity 2 class of accidents 
-* Balanced accuracy: average recall across classes, as plain accuracy can be misleading on imbalanced data 
-* Severity 4 recall: missing a severe crash is costly, so we will track it separately 
+* Macro F1-score: weighs every severity level equally, so models can’t score well by predicting only the common Severity 2 class of accidents. 
+* Balanced accuracy: average recall across classes, as plain accuracy can be misleading on imbalanced data. 
+* Severity 4 recall: missing a severe crash is costly, so we will track it separately.
+
 ### Unsupervised Quantitative Metrics (For finding crash hotspots)
-* Density-Based Clustering Validation: will measure how connected and well separated the hotspot DBSCAN clusters are 
+* Density-Based Clustering Validation: will measure how connected and well separated the hotspot DBSCAN clusters are. 
 
 ### Project Goals 
 * We want to exceed the 0.13 Severity 4 recall reported in prior work [[7]](#ref7) while keeping macro F1 at or above our unweighted model's. 
