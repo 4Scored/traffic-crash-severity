@@ -53,6 +53,7 @@ We expect both models to struggle on the rarest severity levels, as in [[7]](#re
 [Gantt_Chart_Group15.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/aghulyani3_gatech_edu/IQC0PLpGmYaDQ4mENIMcXAW3AZUlsO5-7gQyrJF1V3rtLT8?e=6iUURL)
 
 ## Contribution Table
+
 | Name | Contribution |
 | :--- | :--- |
 | Akul Ghulyani  | Gantt Chart, Data Visualization, Results/Discussions (Quantitative Metrics), Video Creation |
