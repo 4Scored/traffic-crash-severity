@@ -49,8 +49,6 @@ Our Random Forest (random_forest.ipynb, scikit-learn 1.9.1) gives each urban/rur
   * Has relatively simple parameterization as number of clusters does not need to be specified beforehand unlike other clustering algorithms like K-Means. 
   * Allows for arbitrary shapes of clusters which are effective when working with hotspots that follow non spherical patterns, like car accidents on a certain road. 
 
-Our TA approved two supervised models for the midterm, with HDBSCAN after. For the final report, we will cluster Severity 4 crash locations from the training set and test whether a nearest-hotspot feature raises macro F1.
-
 ### Changes from the Proposal:
 
 | Change | Reason |
