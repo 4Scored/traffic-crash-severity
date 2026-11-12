@@ -1,7 +1,1 @@
-# ML-Project
-# ML-Project
-# ML-Project
-# ML-Project
-# ML-Project
-# ML-Project
-# ML-Project
+# Traffic Accident Severity
