@@ -22,7 +22,6 @@ Code: data_preprocessing.ipynb. Output: GA_Accidents.csv.
 4. Duplicate removal: 169,234 rows down to 161,510.
 5. Null value filling with median: for temperature, humidity, pressure, visibility, wind speed and precipitation. The median is robust to the skew and outliers common in weather data.
 6. Weather grouping and encoding: Weather_Condition has many raw labels, such as "Light Rain" and "Heavy T-Storm". We group them into Clear, Cloudy, Fog, Rain, Heavy Rain, Snow/Ice, Thunderstorm and Unknown, then one-hot encode them with Unknown as the baseline.
-7. Normalization of features: skipped for now. Random Forest splits on thresholds, so feature scale does not change it.
 
 The Random Forest notebook adds these steps on top of GA_Accidents.csv:
 1. Drop 2023: the data stops in March 2023, and the 2023 rows have no Severity 3 crashes (Figure 1).
@@ -57,7 +56,6 @@ Our Random Forest (random_forest.ipynb, scikit-learn 1.9.1) gives each urban/rur
 | Severity 1 merged into Severity 2 | Too few Severity 1 rows (0.6%) |
 | 2023 dropped | Only January to March, with no Severity 3 crashes |
 | Year removed as a feature | It tracks labeling changes by year (Figure 1) |
-| No normalization | Tree models do not need it |
 
 ## Results/Discussion
 ### Supervised Quantitative Metrics (For predicting severity level)
@@ -118,9 +116,9 @@ Figure 2: precision and recall for each class (left) and Severity 4 recall for a
 We expect both models to struggle on the rarest severity levels, as in [[8]](#ref7). Class weighting should raise Severity 4 recall at some cost to precision. We expect severe-crash hotspots to appear along high-speed interstates and highways such as I-75, I-85, and I-285, where long delays are likely. We also expect hotspot membership to modestly improve severity prediction. 
 
 ## Gantt Chart 
-[Gantt_Chart_Group15.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/aghulyani3_gatech_edu/IQC0PLpGmYaDQ4mENIMcXAW3AZUlsO5-7gQyrJF1V3rtLT8?e=6iUURL)
+![Gantt chart](assets/img/gantt_chart.png)
 
-<!-- TODO(Rajit): update the chart for the midterm changes -->
+[Gantt_Chart_Group15.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/rgoel80_gatech_edu/IQATDiuJIkFPSqL4rDisn6LcAUynnlWcCbAEd1ZrD70MwGA?e=X4kua2)
 
 ## Midterm Contribution Table
 
