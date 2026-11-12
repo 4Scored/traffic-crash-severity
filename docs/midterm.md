@@ -118,7 +118,7 @@ We expect both models to struggle on the rarest severity levels, as in [[8]](#re
 ## Gantt Chart 
 ![Gantt chart](assets/img/gantt_chart.png)
 
-[Gantt_Chart_Group15.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/rgoel80_gatech_edu/IQATDiuJIkFPSqL4rDisn6LcAUynnlWcCbAEd1ZrD70MwGA?e=X4kua2)
+[Gantt_Chart_Group15_Midterm.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/rgoel80_gatech_edu/IQATDiuJIkFPSqL4rDisn6LcAUynnlWcCbAEd1ZrD70MwGA?e=X4kua2)
 
 ## Midterm Contribution Table
 
