@@ -14,3 +14,4 @@
 - `/docs/assets/img/gantt_chart.png`: Project timeline and task assignments.
 - `/docs/assets/img/severity_by_year.png`: Severity share by year.
 - `/docs/assets/img/rf_results.png`: Random Forest precision, recall and urban/rural results.
+- `/docs/assets/img/hg_results.png`: HistGradient macro-f1, balanced accuracy, and severity 4 recall.
