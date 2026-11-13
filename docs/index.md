@@ -17,7 +17,7 @@ Ethically, we are motivated to reduce the risk of driver/passenger/pedestrian in
 General preprocessing:
 - Code: data_preprocessing.ipynb  
 - Output: GA_Accidents.csv  
- 
+
 1. Filter for Georgia: 7.7 million US rows down to 169,234 Georgia crashes.
 2. Irrelevant column removal: we removed 23 columns. These are IDs and free text (ID, Source, Description), facts known only after the crash is cleared (End_Time, End_Lat, End_Lng, Distance(mi)), place names that latitude and longitude already cover (Street, City, Zipcode, Airport_Code), and columns that are the same for every Georgia row or repeat other columns (State, Country, Timezone, Bump, Roundabout, Turning_Loop, Weather_Timestamp, Wind_Chill(F), the three twilight columns, Wind_Direction). We kept County for the urban/rural flag.
 3. Data type correction of features: Start_Time is split into Hour, Day_of_Week, Month and Year. Sunrise_Sunset becomes a true/false Is_Night column, with missing values set to the most common value.
@@ -33,7 +33,7 @@ Additional preprocessing in hist_gradient.ipynb and random_forest.ipynb on top o
 5. Stratified 80/20 train/test split (and seed/random state = 42): each class keeps the same share in both sets. The test set has 30,828 crashes.
 
 ### Supervised Learning Methods: 
-1. HistGradientBoostingClassifier (in progress for the final report)
+1. HistGradientBoostingClassifier
   * Using histograms, the HistGradientBoostingClassifier can handle large datasets more efficiently than traditional gradient boosting methods which is beneficial when dealing with tens of thousands of samples. 
   * Has built-in support for missing values, which allows it to handle datasets with incomplete data without requiring imputation. 
   * Features are numeric weather values, booleans, encoded categories and time features. Boosted trees consistently do best on this kind of data. 
@@ -153,7 +153,7 @@ We expect both models to struggle on the rarest severity levels, as in [[8]](#re
 | Gauri Dadu | Data Preprocessing (Urban/Rural), Random Forest implementation |
 | Kevin Lin | Data Preprocessing (General), Random Forest implementation, Midterm Report write-up (Random Forest) |
 | John Wong | Data Preprocessing (General), HistGradient implementation, Midterm Report write-up (HistGradient), GitHub Pages Formatting |
-| Akul Ghulyani | HistGradient implementation, Gantt Chart |
+| Akul Ghulyani | Data Preprocessing (General), HistGradient implementation, Gantt Chart |
 | Rajit Goel | Midterm Report Write-up (Changes from the proposal, General Results, Next Steps, Graphs) |
 
 ## References
