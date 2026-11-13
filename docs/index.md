@@ -157,7 +157,7 @@ We expect both models to struggle on the rarest severity levels, as in [[8]](#re
 | Kevin Lin | Data Preprocessing (General), Random Forest implementation, Midterm Report write-up (Random Forest) |
 | John Wong | Data Preprocessing (General), HistGradient implementation, Midterm Report write-up (HistGradient), GitHub Pages Formatting |
 | Akul Ghulyani | Data Preprocessing (General), HistGradient implementation, Gantt Chart |
-| Rajit Goel | Midterm Report Write-up (Changes from the proposal, General Results, Next Steps, Graphs) |
+| Rajit Goel | Random Forest implementation, Midterm Report Write-up (Changes from the proposal, General Results, Next Steps, Graphs) |
 
 ## References
 <a id="ref0"></a>[1] “Georgia car accident statistics,” Burrow & Associates, https://legalatlanta.com/personal-injury-resources/accident-statistics (accessed Sep. 23, 2026).   
