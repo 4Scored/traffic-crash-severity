@@ -17,6 +17,7 @@ Ethically, we are motivated to reduce the risk of driver/passenger/pedestrian in
 General preprocessing:
 - Code: data_preprocessing.ipynb  
 - Output: GA_Accidents.csv  
+ 
 1. Filter for Georgia: 7.7 million US rows down to 169,234 Georgia crashes.
 2. Irrelevant column removal: we removed 23 columns. These are IDs and free text (ID, Source, Description), facts known only after the crash is cleared (End_Time, End_Lat, End_Lng, Distance(mi)), place names that latitude and longitude already cover (Street, City, Zipcode, Airport_Code), and columns that are the same for every Georgia row or repeat other columns (State, Country, Timezone, Bump, Roundabout, Turning_Loop, Weather_Timestamp, Wind_Chill(F), the three twilight columns, Wind_Direction). We kept County for the urban/rural flag.
 3. Data type correction of features: Start_Time is split into Hour, Day_of_Week, Month and Year. Sunrise_Sunset becomes a true/false Is_Night column, with missing values set to the most common value.
