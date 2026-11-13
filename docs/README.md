@@ -5,7 +5,7 @@
 - `/GA_Accidents.csv`: Cleaned Georgia accident data used by both models.
 - `/GA_county_urban.csv`: Urban/rural flag for each Georgia county.
 - `/random_forest.ipynb`: Weighted Random Forest severity classifier.
-- `/histgradient_supervised.ipynb`: HistGradientBoosting severity classifier.
+- `/hist_gradient.ipynb`: HistGradientBoosting severity classifier.
 - `/docs/`: Source files for the GitHub Pages website.
 - `/docs/README.md`: Explains repository directories and files.
 - `/docs/index.md`: Midterm checkpoint report.
