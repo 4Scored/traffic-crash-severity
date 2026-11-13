@@ -123,7 +123,7 @@ Test set of 30,828 crashes from 2016-2022, with 3 classes and no Year feature:
 
 | Goal | Status |
 | :--- | :--- |
-| Exceed the 0.13 Severity 4 recall reported in prior work [[8]](#ref7) | Met (0.447) |
+| Exceed the 0.13 Severity 4 recall reported in prior work [[8]](#ref7) | Met (HistGradient: 0.626, Random Forest: 0.447) |
 | Keep macro F1 at or above our unweighted model's | Met for Histogram-based Gradient Boosting (weighted: 0.594, unweighted: 0.591) |
 | Compare Random Forest and HistGradientBoosting on all three supervised quantitative metrics | (In progress) |
 | Keep the Severity 4 recall gap between urban and rural counties under 10 points | Met for Random Forest (7.1 points) |
