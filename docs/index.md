@@ -2,6 +2,10 @@
 ## Gauri Dadu, Kevin Lin, John Wong, Akul Ghulyani, Rajit Goel 
 (Changes since the project proposal are listed at the end of the Implementations section)
 
+[Project Proposal](project_proposal.md)  
+Midterm Checkpoint  
+Final Report (TBA)  
+
 ## Introduction/Background
 In Georgia alone, according to [[1]](#ref0), over 300,000 car accidents occur annually. These crashes, though abrupt, aren’t random. They depend on weather conditions, road features, and cluster in certain locations. This is why we believe accident severity and crash hotspots are worth studying. 
 For determining severity level, studies like [[2]](#ref1) have found that tree-based methods like random forest generally outperform gradient-boosting methods such as XGBoost. However, recurring issues like imbalanced data (i.e., vast majority of accidents being of mild severity) have led to poorer predictions for the minority severity levels (non-severe and severe). For hotspots, studies like [[3]](#ref2) have combined K-Means and Kernel Density Estimation to map accident clusters in London to group them by several weather, time, and viewability conditions.  
