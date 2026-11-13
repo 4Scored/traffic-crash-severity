@@ -82,7 +82,8 @@ Our Random Forest implementation (random_forest.ipynb) gives each urban/rural an
 Real crash patterns are unlikely to change this fast, so the shift most likely comes from how the dataset was collected or labeled over time. That is why we dropped 2023 and left Year out of the features.
 
 ### Histogram-based Gradient Boosting Results:
-Test set of 30,828 crashes from 2016-2022, with 3 classes and no Year feature:  
+Test set of 30,828 crashes from 2016-2022, with 3 classes and no Year feature:
+
 | Metric | Score |
 | :--- | :---: |
 | Macro F1 | 0.594 |
@@ -145,8 +146,6 @@ We expect both models to struggle on the rarest severity levels, as in [[8]](#re
 [Gantt_Chart_Group15_Midterm.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/rgoel80_gatech_edu/IQATDiuJIkFPSqL4rDisn6LcAUynnlWcCbAEd1ZrD70MwGA?e=X4kua2)
 
 ## Midterm Checkpoint Contribution Table
-
-<!-- TODO: each person confirm their row -->
 
 | Name | Midterm Contributions |
 | :--- | :--- |
