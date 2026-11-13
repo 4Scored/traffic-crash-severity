@@ -81,11 +81,7 @@ Our Random Forest implementation (random_forest.ipynb) gives each urban/rural an
 Real crash patterns are unlikely to change this fast, so the shift most likely comes from how the dataset was collected or labeled over time. That is why we dropped 2023 and left Year out of the features.
 
 ### Histogram-based Gradient Boosting Results:
-Test set of 30,828 crashes from 2016-2022, with 3 classes and no Year feature:
-
-![Random Forest results](assets/img/hg_results.png)
-**Figure 2**: Macro-f1, balanced accuracy, and severity 4 recall for the weighted and unweighted HistGradient models. The weighted model shows a very marginal improvement in Macro-f1, and noticeable improvements in balanced accuracy and severity 4 recall.
-
+Test set of 30,828 crashes from 2016-2022, with 3 classes and no Year feature:  
 | Metric | Score |
 | :--- | :---: |
 | Macro F1 | 0.594 |
@@ -93,6 +89,9 @@ Test set of 30,828 crashes from 2016-2022, with 3 classes and no Year feature:
 | Severity 4 recall | 0.626 |
 | Severity 4 recall, urban / rural | 0.389 / 0.850 |
 | Urban/rural gap | 46.14 points |
+  
+![Random Forest results](assets/img/hg_results.png)  
+  **Figure 2**: Macro-f1, balanced accuracy, and severity 4 recall for the weighted and unweighted HistGradient models. The weighted model shows a very marginal improvement in Macro-f1, and noticeable improvements in balanced accuracy and severity 4 recall.
 
 * Severity 2 and Severity 3: recall is 0.61 and 0.74, and precision is 0.82 and 0.71 respectively.
 * Severity 4 still seems hard to predict. With class weighting, recall climbs from 0.15 in the unweighted model to 0.63, which is comfortably above the 0.13 mentioned in [[8]](#ref7). In terms of precision, however, it is just 0.25, meaning that there is a relatively large share of Severity 4 predictions being false alarms. Since only 7.6% of test crashes are severity 4, there are likely other relevant factors that are unfortunately not recorded.
@@ -144,15 +143,15 @@ We expect both models to struggle on the rarest severity levels, as in [[8]](#re
 
 [Gantt_Chart_Group15_Midterm.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/rgoel80_gatech_edu/IQATDiuJIkFPSqL4rDisn6LcAUynnlWcCbAEd1ZrD70MwGA?e=X4kua2)
 
-## Midterm Contribution Table
+## Midterm Checkpoint Contribution Table
 
 <!-- TODO: each person confirm their row -->
 
 | Name | Midterm Contributions |
 | :--- | :--- |
 | Gauri Dadu | Data Preprocessing (Urban/Rural), Random Forest implementation |
-| Kevin Lin | Random Forest implementation, Midterm Report write-up (Random Forest) |
-| John Wong | Data Preprocessing (General), HistGradient implementation, Midterm report write-up (HistGradient), GitHub Pages Formatting |
+| Kevin Lin | Data Preprocessing (General), Random Forest implementation, Midterm Report write-up (Random Forest) |
+| John Wong | Data Preprocessing (General), HistGradient implementation, Midterm Report write-up (HistGradient), GitHub Pages Formatting |
 | Akul Ghulyani | HistGradient implementation, Gantt Chart |
 | Rajit Goel | Midterm Report Write-up (Changes from the proposal, General Results, Next Steps, Graphs) |
 
