@@ -33,14 +33,14 @@ Additional preprocessing in hist_gradient.ipynb and random_forest.ipynb on top o
 5. Stratified 80/20 train/test split (and seed/random state = 42): each class keeps the same share in both sets. The test set has 30,828 crashes.
 
 ### Supervised Learning Methods: 
-1. HistGradientBoostingClassifier
+1. HistGradientBoostingClassifier 
   * Using histograms, the HistGradientBoostingClassifier can handle large datasets more efficiently than traditional gradient boosting methods which is beneficial when dealing with tens of thousands of samples. 
   * Has built-in support for missing values, which allows it to handle datasets with incomplete data without requiring imputation. 
   * Features are numeric weather values, booleans, encoded categories and time features. Boosted trees consistently do best on this kind of data. 
 
 Our Histogram-based Gradient Boosting implementation (hist_gradient.ipynb) handles class imbalance with class_weight="balanced" which weighs each severity level inversely to its frequency. Each crash's county was labeled as urban or rural, which was only used for evaluation and not counted as a feature. The HistGradient model was also tested against an unweighted (no relevant parameter) version of HistGradient on the same data, whose results can be seen in the Results section. For the model itself, learning rates between 0.05 and 0.2 were tested, and 0.1 provided the best results. Settings: class_weight="balanced", max_iter = 300, learning_rate=0.1, early_stopping =True. The notebook labels the classes 1 (Severity 1+2), 2 (Severity 3), and 3 (Severity 4).
 
-2. RandomForestClassifier (implemented)
+2. RandomForestClassifier 
   * Can handle large datasets and high-dimensional data. 
   * Combines predictions from many decision trees, reducing the risk of overfitting compared to a single decision tree. 
   * Robust to noisy data and works well with categorical data. 
