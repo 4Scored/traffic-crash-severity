@@ -2,8 +2,8 @@
 ## Gauri Dadu, Kevin Lin, John Wong, Akul Ghulyani, Rajit Goel 
 
 Project Proposal  
-[Midterm Checkpoint](index.md)  
-Final Report (TBA)  
+[Midterm Checkpoint](midterm_checkpoint.md)  
+[Final Report](index.md)
 
 ## Introduction/Background
 In Georgia alone, according to [[1]](#ref0), over 300,000 car accidents occur annually. These crashes, though abrupt, aren’t random. They depend on weather conditions, road features, and cluster in certain locations. This is why we believe accident severity and crash hotspots are worth studying. 

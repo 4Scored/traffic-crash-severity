@@ -1,10 +1,10 @@
-# Traffic Accident Severity (CS7641 Group 15) - Midterm Checkpoint
+# Traffic Accident Severity (CS7641 Group 15) - Final Report
 ## Gauri Dadu, Kevin Lin, John Wong, Akul Ghulyani, Rajit Goel 
 (Changes since the project proposal are listed at the end of the Implementations section)
 
 [Project Proposal](project_proposal.md)  
-Midterm Checkpoint  
-Final Report (TBA)  
+[Midterm Checkpoint](midterm_checkpoint.md)
+Final Report  
 
 ## Introduction/Background
 In Georgia alone, according to [[1]](#ref0), over 300,000 car accidents occur annually. These crashes, though abrupt, aren’t random. They depend on weather conditions, road features, and cluster in certain locations. This is why we believe accident severity and crash hotspots are worth studying. 
