@@ -3,7 +3,7 @@
 (Changes since the project proposal are listed at the end of the Implementations section)
 
 [Project Proposal](project_proposal.md)  
-[Midterm Checkpoint](midterm_checkpoint.md)
+[Midterm Checkpoint](midterm_checkpoint.md)  
 Final Report  
 
 ## Introduction/Background
