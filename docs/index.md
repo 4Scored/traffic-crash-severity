@@ -1,6 +1,6 @@
 # Traffic Accident Severity (CS7641 Group 15) - Final Report
 ## Gauri Dadu, Kevin Lin, John Wong, Akul Ghulyani, Rajit Goel 
-(Changes since the project proposal are listed at the end of the Implementations section)
+(Changes since the midterm checkpoint are listed at the end of the Implementations section)
 
 [Project Proposal](project_proposal.md)  
 [Midterm Checkpoint](midterm_checkpoint.md)  
@@ -57,16 +57,17 @@ Our Random Forest implementation (random_forest.ipynb) gives each urban/rural an
   * Has relatively simple parameterization as number of clusters does not need to be specified beforehand unlike other clustering algorithms like K-Means. 
   * Allows for arbitrary shapes of clusters which are effective when working with hotspots that follow non spherical patterns, like car accidents on a certain road. 
 
-(To be implemented for the **Final Report**)
+Our HDBSCAN implementation clusters the locations of the 9,310 Severity 4 crashes in the training set, using the same preprocessing and stratified 80/20 split as the supervised models. Latitude and longitude are converted to kilometres before clustering. We compared 30 parameter settings using Density-Based Clustering Validation (DBCV) and required at least 10 crashes per hotspot, since DBCV kept rising as clusters became very small. Settings: min_cluster_size=10, min_samples=10, cluster_selection_method="eom".   
+
+To test nearest-hotspot membership, we gave each crash its distance to the nearest hotspot, whether it is within 250 m of it, and the size of that hotspot if so. To prevent label leakage, training crashes use hotspots built from the other folds of a 10-fold split, and test crashes use hotspots built from the training data. The Random Forest and HistGradientBoosting models were trained with and without these features. 
 
 ### Changes from the Proposal:
 
 | Change | Reason |
 | :--- | :--- |
-| Unsupervised ML method (HDBSCAN) moved to the final report | Approved by our TA |
-| Severity 1 merged into Severity 2 | Too few Severity 1 rows (0.6%) |
-| 2023 dropped | Only January to March, with no Severity 3 crashes |
-| Year removed as a feature | It tracks labeling changes by year (Figure 1) |
+| Implemented for Random Forest and HistGradient | For Urban/Rural comparison |
+| Implemented HDBSCAN | In our project goals |
+| Added Comparison section for the Algorithms | Highlighting the model differences |
 
 ## Results/Discussion
 ### Supervised Quantitative Metrics Used
@@ -76,7 +77,7 @@ Our Random Forest implementation (random_forest.ipynb) gives each urban/rural an
 * Urban/rural gap: the difference in Severity 4 recall between urban and rural counties.
 
 ### Unsupervised Quantitative Metrics Used 
-* Density-Based Clustering Validation: will measure how connected and well separated the hotspot DBSCAN clusters are (to be used for **final report**). 
+* Density-Based Clustering Validation: will measure how connected and well separated the hotspot DBSCAN clusters are. 
 
 ### Severity Labels by Year (for the original, non-preprocessed data):
 ![Severity mix by year](assets/img/severity_by_year.png)
@@ -123,41 +124,93 @@ Test set of 30,828 crashes from 2016-2022, with 3 classes and no Year feature:
 * Urban/rural: the model finds 41% of urban and 48% of rural Severity 4 crashes. The 7.1-point gap is under our 10-point goal, even though Severity 4 is four times rarer in urban counties.
 * These scores come from a random split. Because the labels shift by year (Figure 1), the model would likely score lower on a later year.
 
+### HDBSCAN Results:
+Clusters of the 9,310 training-set Severity 4 crashes: 
+
+| Metric | Score |
+| :--- | :---: |
+| DBCV (Density-Based Clustering Validation) | 0.405 |
+| Hotspots | 292 |
+| Severity 4 crashes inside a hotspot | 0.672 (67.2%) |
+
+![HDBSCAN Results](assets/img/hdbscan_hotspots.png)
+**Figure 4**: Training-set Severity 4 crashes in Georgia (left) and metro Atlanta (right). Blue points belong to a hotspot and grey points are noise. 
+
+Test set of 30,828 crashes from 2016-2022: 
+
+| Metric | RF | RF + hotspot | HGB | HGB + hotspot |
+| :--- | :---: | :---: | :---: | :---: |
+| Macro F1 | 0.585 | 0.604 | 0.595 | 0.609 |
+| Severity 4 recall | 0.447 | 0.395 | 0.631 | 0.592 |
+| Severity 4 precision | 0.279 | 0.305 | 0.249 | 0.261 |
+| Urban/Rural gap (points) | 7.1 | 5.5 | 47.8 | 42.1 |
+
+![HDBSCAN Results](assets/img/hdbscan_results.png)
+**Figure 5**: Macro F1, Severity 4 recall and Severity 4 precision with and without hotspot features, for Random Forest (left) and HistGradientBoosting (right). 
+
+* Many hotspots follow long, narrow lines, which is consistent with our expectation of hotspots along interstates and highways.  
+* A DBCV of 0.405 (range -1 to 1) indicates moderately well-defined clusters. 
+* Hotspot features improve macro F1 from 0.585 to 0.604 for Random Forest (RF) and from 0.595 to 0.609 for HistGradientBoosting (HGB). 
+* Severity 4 recall falls while precision rises slightly. Severity 4 F1 is essentially unchanged, so the macro F1 gain comes from Severity 2 and 3. 
+* The urban/rural Severity 4 recall gap narrows from 7.1 to 5.5 points for RF, staying within our 10-point goal, and from 47.8 to 42.1 for HGB, which remains well above it.  
+
+### Comparison of Algorithms:
+We compare the two supervised models, Random Forest (RF) and Histogram-based Gradient Boosting (HistGradient), under three weighting schemes: no weights, class weights, and group weights. To keep the comparison fair, every model is trained on the same preprocessed data (154,139 crashes from 2016 to 2022), uses the same 29 features, and is evaluated on the same stratified 80/20 split (random_state=42), which leaves 30,828 crashes in the test set. HDBSCAN is left out of this comparison because it is unsupervised and answers a different question (where crashes cluster, not how severe they are). 
+
+**Metrics:** Because only 7.6% of test crashes are Severity 4, accuracy is not informative: predicting the majority class for every crash already gives about 53% accuracy while missing every severe crash. We therefore report macro F1, which weighs all three classes equally, together with Severity 4 recall and precision. To measure whether the models work equally well across Georgia, we also report the urban/rural gap, defined as the absolute difference between Severity 4 recall on crashes in urban counties and on crashes in rural counties. The urban/rural label is never given to the models as a feature; it is used only to build the group weights and to split the evaluation. 
+
+The test-set results for both models and weighting schemes are as follows:  
+| Model | Macro F1 | Severity 4 recall | Severity 4 precision | Urban/rural gap |
+| :--- | :--- | :--- | :--- | :--- |
+Random baseline (class frequencies) | 0.33 | 0.07 | 0.08 | – |
+RF, class weights | 0.603 | 0.553 | 0.30 | 42.0 pts |
+RF, group weights | 0.585 | 0.447 | 0.28 | 7.1 pts |
+HistGB, class weights | 0.594 | 0.626 | 0.25 | 46.1 pts |
+HistGB, group weights | 0.580 | 0.509 | 0.23 | 2.1 pts |
+
+**Overall accuracy:** Both models are far above the random baseline, which reaches a macro F1 of 0.33 and catches only 7% of Severity 4 crashes. Between the two models, the differences in macro F1 are small: every weighted model falls between 0.580 and 0.603. In other words, on this data neither algorithm is clearly more accurate than the other, and the choice of weighting scheme has a larger effect on behavior than the choice of algorithm. 
+
+**Detecting severe crashes:** Without any weighting, both models almost ignore Severity 4, with recall of 0.14 for RF and 0.15 for HistGradient, since the rare class contributes little to the training loss. Class weights raise Severity 4 recall sharply, to 0.553 for RF and 0.626 for HistGradient, but at the cost of precision: only 25 to 30% of Severity 4 predictions are correct. HistGradient consistently finds more severe crashes than RF under the same weights, while RF is slightly more precise and has a slightly higher macro F1. 
+
+**Fairness across urban and rural areas:** The largest difference between the configurations is in the urban/rural gap. With class weights, both models show a gap of more than 40 points; for RF, Severity 4 recall is 0.76 in rural counties but only 0.34 in urban ones. We believe this comes from an imbalance that class weights ignore. Severity 4 makes up 19.5% of rural training crashes but only 4.7% of urban ones. Class weights multiply every Severity 4 crash by the same factor (about 4.4), so after weighting, Severity 4 makes up 60.4% of the training weight in rural counties and only 23.2% in urban counties. The model can tell rural crashes through latitude and longitude, its two most important features, so it learns that crashes in rural locations tend to be severe and miss most urban ones. Group weights instead balance each (area, severity) group, which makes Severity 4 exactly 33.3% of the training weight in both areas. This reduces the gap to 7.1 points for RF and 2.1 points for HistGradient, while lowering overall Severity 4 recall by roughly 10 points and macro F1 by about 0.015 to 0.02. 
+
+**Trade-offs and model choices:** Against our three goals (Severity 4 recall above 0.13, macro F1 at or above the unweighted model, and an urban/rural gap under 10 points), both models pass only when group weights are used. The two group-weighted models differ mainly in where they sit on the recall/precision trade-off: HistGradient catches more severe crashes (recall 0.509 vs. 0.447) and has a smaller gap, while RF has a slightly higher macro F1 and precision. We keep RF with group weights as our final model because it balances all three goals with the highest macro F1, but HistGradient with group weights is a reasonable alternative when missing a severe crash is considered more costly than a false alarm. 
+
+**Limitations:** Both models use a random split, so they are evaluated on crashes from the same years they were trained on. A time-based split was not possible, since the last months of 2022 contain almost no Severity 3 labels. Part of the labelling shift between data providers may therefore remain in both models and inflate their scores. In addition, the urban/rural label is based on a hand-picked list of 15 metro counties rather than an official definition, and the gap is measured only for Severity 4, so we do not know whether similar gaps exist for the other classes. 
+
 ### Project Goals 
 
 | Goal | Status |
 | :--- | :--- |
-| Exceed the 0.13 Severity 4 recall reported in prior work [[8]](#ref7) | Met (HistGradient: 0.626, Random Forest: 0.447) |
-| Keep macro F1 at or above our unweighted model's | Met for Histogram-based Gradient Boosting (weighted: 0.594, unweighted: 0.591) |
-| Compare Random Forest and HistGradientBoosting on all three supervised quantitative metrics | (In progress) |
-| Keep the Severity 4 recall gap between urban and rural counties under 10 points | Met for Random Forest (7.1 points) |
-| Test whether nearest-hotspot membership improves macro F1 | (In progress) |
-
-### Next Steps
-1. Compare HistGradientBoosting with Random Forest on the same split and metrics, including training time.
-2. Train an unweighted Random Forest on the same split as the baseline for our macro F1 goal.
-3. Tune the Random Forest with a randomized search scored on macro F1, and raise Severity 4 precision without reopening the urban/rural gap.
-4. Run HDBSCAN on training-set Severity 4 locations, score the clusters with Density-Based Clustering Validation, and test nearest-hotspot membership as a feature.
-5. Consider training on earlier years and testing on a later one to see how the model holds up as labels shift.
-6. Check the Source column we dropped. If sources label severity differently and their mix changes by year, that would explain Figure 1.
+| Exceed the 0.13 Severity 4 recall reported in prior work [[8]](#ref7) | Met (Random Forest: 0.447, HistGradient: 0.509) |
+| Keep macro F1 at or above our unweighted model's | Met (HistGradient - weighted: 0.594, unweighted: 0.591) |
+| Compare Random Forest and HistGradientBoosting on all three supervised quantitative metrics | Met (Random Forest w/ group weights and HistGradient w/ group weights pass) |
+| Keep the Severity 4 recall gap between urban and rural counties under 10 points | Met (Random Forest: 7.1 points, HistGradient: 2.1 points) |
+| Test whether nearest-hotspot membership improves macro F1 | Met (Yes, refer to HDBSCAN Results) |
 
 ### Expected Results 
-We expect both models to struggle on the rarest severity levels, as in [[8]](#ref7). Class weighting should raise Severity 4 recall at some cost to precision. We expect severe-crash hotspots to appear along high-speed interstates and highways such as I-75, I-85, and I-285, where long delays are likely. We also expect hotspot membership to modestly improve severity prediction. 
+Our expectations were largely met. Both models (Random Forest and HistGradient) struggled on Severity 4 Macro F1 when compared to Severities 2 and 3. Class weighting raised Severity 4 recall from 0.14 to 0.553 for Random Forest and 0.15 to 0.626 for HistGradient, but precision stayed low (0.30 for Random Forest, and 0.25 for HistGradient). Hotspots followed I-285, I-75, and I-85 very clearly for Atlanta (refer to Figure 4). Hotspot features modestly raised the macro F1 scores for both Random Forest and HistGradient models, though not Severity 4 performance.
+
+### Next Steps
+If we were to continue this project moving forward, we would probably focus on:  
+1. Adding road-level features: Severity measures delay in traffic, so features like road type (interstate or local), lane count, speed limit, and traffic volume could help Severity 4. This type of data could be merged from outside sources.
+2. Adding timing and event features: Events like rush hour or major holidays affect how long crashes delay traffic when compared to normal circumstances.
+3. Clustering all crashes: Clustering all crashes, then working out the share of them that are Severity 4 allows us to separate locations that are severe from locations that are just busy,
 
 ## Gantt Chart 
 ![Gantt chart](assets/img/gantt_chart.png)
 
-[Gantt_Chart_Group15_Midterm.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/rgoel80_gatech_edu/IQATDiuJIkFPSqL4rDisn6LcAUynnlWcCbAEd1ZrD70MwGA?e=X4kua2)
+[Gantt_Chart_Group15_Final.xlsx](https://gtvault-my.sharepoint.com/:x:/g/personal/rgoel80_gatech_edu/IQBud4P1ZdnnSKhL9GN7NZ8IAffBqrKSH9pd-JKN4fQIjvA?e=fbD2T8)
 
 ## Midterm Checkpoint Contribution Table
 
 | Name | Midterm Contributions |
 | :--- | :--- |
-| Gauri Dadu | Data Preprocessing (Urban/Rural), Random Forest implementation |
-| Kevin Lin | Data Preprocessing (General), Random Forest implementation, Midterm Report write-up (Random Forest) |
-| John Wong | Data Preprocessing (General), HistGradient implementation, Midterm Report write-up (HistGradient), GitHub Pages Formatting |
-| Akul Ghulyani | Data Preprocessing (General), HistGradient implementation, Gantt Chart |
-| Rajit Goel | Random Forest implementation, Midterm Report Write-up (Changes from the proposal, General Results, Next Steps, Graphs) |
+| Gauri Dadu | Data Preprocessing (Urban/Rural), Random Forest implementation, HDBSCAN implementation, Final Report write-up (HDBSCAN, Next Steps) |
+| Kevin Lin | Data Preprocessing (General), Random Forest implementation, HDBSCAN implementation, Midterm Report write-up (Random Forest), Final Report write-up (Algorithm Comparison, Expected Results) |
+| John Wong | Data Preprocessing (General), HistGradient implementation, HDBSCAN implementation, Midterm Report write-up (HistGradient), Final Report write-up (HDBSCAN, Next Steps), GitHub Pages Formatting |
+| Akul Ghulyani | Data Preprocessing (General), HistGradient implementation, HDBSCAN implementation, Final Report write-up (HDBSCAN, Algorithm Comparison, Graphs) |
+| Rajit Goel | Random Forest implementation, HDBSCAN implementation, Midterm Report Write-up (Changes from the proposal, General Results, Next Steps, Graphs), Final Report write-up (HDBSCAN, Algorithm Comparison, Expected Results), Gantt Chart |
 
 ## References
 <a id="ref0"></a>[1] “Georgia car accident statistics,” Burrow & Associates, https://legalatlanta.com/personal-injury-resources/accident-statistics (accessed Sep. 23, 2026).   
