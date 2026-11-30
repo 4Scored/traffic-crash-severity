@@ -163,6 +163,7 @@ We compare the two supervised models, Random Forest (RF) and Histogram-based Gra
 **Metrics:** Because only 7.6% of test crashes are Severity 4, accuracy is not informative: predicting the majority class for every crash already gives about 53% accuracy while missing every severe crash. We therefore report macro F1, which weighs all three classes equally, together with Severity 4 recall and precision. To measure whether the models work equally well across Georgia, we also report the urban/rural gap, defined as the absolute difference between Severity 4 recall on crashes in urban counties and on crashes in rural counties. The urban/rural label is never given to the models as a feature; it is used only to build the group weights and to split the evaluation. 
 
 The test-set results for both models and weighting schemes are as follows:  
+
 | Model | Macro F1 | Severity 4 recall | Severity 4 precision | Urban/rural gap |
 | :--- | :--- | :--- | :--- | :--- |
 Random baseline (class frequencies) | 0.33 | 0.07 | 0.08 | – |
