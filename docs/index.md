@@ -61,7 +61,7 @@ Our HDBSCAN implementation clusters the locations of the 9,310 Severity 4 crashe
 
 To test nearest-hotspot membership, we gave each crash its distance to the nearest hotspot, whether it is within 250 m of it, and the size of that hotspot if so. To prevent label leakage, training crashes use hotspots built from the other folds of a 10-fold split, and test crashes use hotspots built from the training data. The Random Forest and HistGradientBoosting models were trained with and without these features. 
 
-### Changes from the Proposal:
+### Changes from the Midterm Checkpoint:
 
 | Change | Reason |
 | :--- | :--- |
